@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Marketplace - LegalTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .marketplace-header {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), #4338ca);
+            color: white;
+        }
+
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .extension-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .extension-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .ext-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--secondary-color);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .ext-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .ext-chip {
+            font-size: 0.75rem;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .ext-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body style="background: var(--bg-color);">
+    <nav class="top-nav">
+        <div class="logo"><a href="workspace.html" style="text-decoration:none; color:inherit;">⬅️ Back to Workspace</a> | Extension Marketplace</div>
+        <div class="nav-actions">
+            <input type="text" placeholder="Search extensions..." style="padding: 0.4rem; border-radius:4px; border:1px solid #ccc;">
+        </div>
+    </nav>
+
+    <div class="marketplace-header">
+        <h1>Enhance Your AI Assistant</h1>
+        <p style="margin-top: 0.5rem; opacity: 0.9;">Add domain-specific legal expertise to your case workspace</p>
+    </div>
+
+    <div class="marketplace-grid">
+        <!-- Card 1 -->
+        <div class="extension-card">
+            <div class="ext-icon">🌐</div>
+            <h3>Cyber Law Expert</h3>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">
+                Understands IT Act 2000, data privacy regulations, and cyber forensics.
+            </p>
+            <div class="ext-tags">
+                <span class="ext-chip">#DataBreach</span>
+                <span class="ext-chip">#Hacking</span>
+            </div>
+            <div class="ext-footer">
+                <button class="btn btn-primary" onclick="alert('Extension Added!')">Add to Chat</button>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="extension-card">
+            <div class="ext-icon">💡</div>
+            <h3>Intellectual Property</h3>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">
+                Specialized in Patents, Trademarks, and Copyright infringement cases.
+            </p>
+            <div class="ext-tags">
+                <span class="ext-chip">#Patents</span>
+                <span class="ext-chip">#Copyright</span>
+            </div>
+            <div class="ext-footer">
+                <button class="btn" style="width:100%; border:1px solid var(--primary-color); color:var(--primary-color);">Already Active</button>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="extension-card">
+            <div class="ext-icon">💰</div>
+            <h3>Taxation Law</h3>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">
+                Income tax, GST, tax evasion cases, and corporate financial disputes.
+            </p>
+            <div class="ext-tags">
+                <span class="ext-chip">#IncomeTax</span>
+                <span class="ext-chip">#GST</span>
+            </div>
+            <div class="ext-footer">
+                <button class="btn btn-primary">Add to Chat</button>
+            </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="extension-card">
+            <div class="ext-icon">🏢</div>
+            <h3>Corporate Law</h3>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">
+                Company Act compliance, M&A, and corporate governance.
+            </p>
+            <div class="ext-tags">
+                <span class="ext-chip">#M&A</span>
+                <span class="ext-chip">#CompanyAct</span>
+            </div>
+            <div class="ext-footer">
+                <button class="btn btn-primary">Add to Chat</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

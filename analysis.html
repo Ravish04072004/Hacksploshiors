@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judgment Analysis Studio - LegalTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            height: calc(100vh - 65px);
+        }
+        
+        .pdf-pane {
+            background: #cbd5e1;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color);
+        }
+        
+        .pdf-viewer {
+            flex-grow: 1;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 1rem;
+            padding: 2rem;
+            overflow-y: auto;
+            font-family: serif;
+            line-height: 1.6;
+        }
+
+        .structure-pane {
+            padding: 2rem;
+            background: #fafafa;
+            overflow-y: auto;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .editable-section {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .editable-section h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .edit-btn {
+            font-size: 0.8em;
+            background: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .highlight-issue { background: #fef08a; }
+        .highlight-argument { background: #bfdbfe; }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo"><a href="workspace.html" style="text-decoration:none; color:inherit;">⬅️ Back to Workspace</a> | Judgment Analysis Studio</div>
+        <div class="nav-actions">
+            <button class="btn" style="border: 1px solid var(--border-color);">Export PDF</button>
+            <button class="btn btn-primary" style="padding: 0.5rem 1rem; width: auto;">💾 Save Analysis</button>
+        </div>
+    </nav>
+
+    <div class="analysis-grid">
+        <!-- Left Pane: Original Judgment -->
+        <div class="pdf-pane">
+            <div style="display: flex; justify-content: space-between;">
+                <strong>Original Judgment File</strong>
+                <div>
+                    <button class="btn" style="padding: 2px 5px;">🔍 Search</button>
+                    <button class="btn" style="padding: 2px 5px;">➖</button>
+                    <button class="btn" style="padding: 2px 5px;">➕</button>
+                </div>
+            </div>
+            <div class="pdf-viewer">
+                <h2 style="text-align: center; margin-bottom: 1rem;">IN THE HIGH COURT OF JUDICATURE</h2>
+                <p>...14. The respondent has contended that the patent was <span class="highlight-argument">already in the public domain</span> prior to the filing of the application. This is a crucial point of law under...</p>
+                <br>
+                <p>...15. Upon examining the evidence, we find that <span class="highlight-issue">the core issue lies in determining the date of first public disclosure.</span> Therefore...</p>
+                <br>
+                <p>[Pages 3-45 omitted for prototype view]</p>
+            </div>
+        </div>
+
+        <!-- Right Pane: Structured Analysis -->
+        <div class="structure-pane">
+            <div class="toolbar">
+                <div>
+                    <h2>Case Title: <span style="font-weight:normal;">State vs. Sharma Enterprise</span></h2>
+                    <p style="color:var(--text-secondary); font-size:0.9em;">Court: Delhi High Court | Date: 12 Oct 2023</p>
+                </div>
+                <button class="btn" style="border: 1px solid var(--border-color);" onclick="window.location.href='converter.html'">⚖️ Open IPC/BNS Converter</button>
+            </div>
+
+            <div class="editable-section">
+                <h3>🎯 Core Issue <button class="edit-btn">Edit</button></h3>
+                <p>Whether the patent was introduced to the public domain prior to the official filing date, rendering the intellectual property claim invalid.</p>
+            </div>
+
+            <div class="editable-section">
+                <h3>👥 Parties <button class="edit-btn">Edit</button></h3>
+                <p><strong>Petitioner:</strong> State</p>
+                <p><strong>Respondent:</strong> Sharma Enterprise</p>
+            </div>
+
+            <div class="editable-section">
+                <h3>⚖️ Legal Sections Applied <button class="edit-btn">Edit</button></h3>
+                <ul>
+                    <li>IPC Section 420 (BNS 316): Cheating</li>
+                    <li>Evidence Act Section 65B: Electronic evidence</li>
+                </ul>
+            </div>
+
+            <div class="editable-section">
+                <h3>🧠 Court's Reasoning <button class="edit-btn">Edit</button></h3>
+                <p>[AI-extracted key reasoning points will appear here. Highlight text in the left pane to add directly to this section.]</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

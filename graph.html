@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Knowledge Graph - LegalTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .graph-layout {
+            display: grid;
+            grid-template-columns: 20% 80%;
+            height: calc(100vh - 65px);
+        }
+
+        .filter-sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .filter-label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .graph-area {
+            background: #1e1e1e; /* Dark theme suitable for Obsidian style graphs */
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .node {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+            transition: transform 0.2s;
+        }
+
+        .node:hover {
+            transform: scale(1.2);
+        }
+
+        .node-case { width: 40px; height: 40px; background: white; border: 4px solid var(--civ-blue); }
+        .node-judgment { width: 30px; height: 30px; background: #64748b; border-radius: 4px; transform: rotate(45deg); }
+        .node-section { width: 25px; height: 25px; background: var(--crim-red); border-radius: 4px; }
+
+        .graph-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+        
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">⬅️ Back to Home</a> | Knowledge Graph</div>
+        <div class="nav-actions">
+            <input type="text" placeholder="Highlight Nodes..." style="padding: 0.4rem; border-radius:4px; border:1px solid #ccc;">
+        </div>
+    </nav>
+
+    <div class="graph-layout">
+        <aside class="filter-sidebar">
+            <h3>Filters</h3>
+            <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom: 2rem;">Isolate legal patterns</p>
+
+            <div class="filter-group">
+                <h4>Legal Domain</h4>
+                <label class="filter-label"><input type="checkbox" checked> Criminal Law (Red)</label>
+                <label class="filter-label"><input type="checkbox" checked> Civil Law (Blue)</label>
+                <label class="filter-label"><input type="checkbox" checked> Constitutional (Green)</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Node Types</h4>
+                <label class="filter-label"><input type="checkbox" checked> Case Files</label>
+                <label class="filter-label"><input type="checkbox" checked> Judgments</label>
+                <label class="filter-label"><input type="checkbox" checked> Legal Sections</label>
+                <label class="filter-label"><input type="checkbox" checked> Precedents</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Timeline</h4>
+                <input type="range" min="1950" max="2024" style="width: 100%;">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+                    <span>1950</span><span>2024</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="graph-area" style="background: #171717; position: relative;">
+            
+            <svg id="force-graph" style="width: 100%; height: 100%; display: block;"></svg>
+
+            <div class="graph-overlay" style="background: #0a0a0a; color: white; border: 1px solid var(--border-color);">
+                <strong>Interactive Graph</strong>
+                <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:5px;">Drag nodes to interact. Scroll to zoom inside graph.</p>
+            </div>
+
+            <!-- Include D3.js -->
+            <script src="https://d3js.org/d3.v7.min.js"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const targetSvg = d3.select("#force-graph");
+                    
+                    // Simple resize tracking
+                    let width = targetSvg.node().getBoundingClientRect().width;
+                    let height = targetSvg.node().getBoundingClientRect().height;
+
+                    // Generate dummy data based on the legal app
+                    const nodes = [
+                        { id: "State vs Sharma", group: 1, radius: 12 },
+                        
+                        { id: "2024-07-11", group: 2, radius: 7 },
+                        { id: "Delhi HC 2023", group: 2, radius: 7 },
+                        { id: "1998 SC 112", group: 2, radius: 7 },
+                        
+                        { id: "IPC 420", group: 3, radius: 7 },
+                        { id: "BNS 316", group: 3, radius: 7 },
+                        { id: "Evidence Act 65B", group: 3, radius: 7 },
+                        
+                        { id: "#cyberlaw", group: 4, radius: 6 },
+                        { id: "#fraud", group: 4, radius: 6 },
+                        
+                        { id: "R.K. Dispute", group: 1, radius: 10 },
+                        { id: "Tax Appeal", group: 1, radius: 10 },
+                        { id: "2024-06-26", group: 2, radius: 7 }
+                    ];
+
+                    const links = [
+                        { source: "State vs Sharma", target: "2024-07-11" },
+                        { source: "State vs Sharma", target: "Delhi HC 2023" },
+                        { source: "State vs Sharma", target: "IPC 420" },
+                        { source: "IPC 420", target: "BNS 316" },
+                        { source: "State vs Sharma", target: "Evidence Act 65B" },
+                        { source: "State vs Sharma", target: "#cyberlaw" },
+                        { source: "State vs Sharma", target: "#fraud" },
+                        { source: "R.K. Dispute", target: "IPC 420" },
+                        { source: "R.K. Dispute", target: "1998 SC 112" },
+                        { source: "Tax Appeal", target: "2024-07-11" },
+                        { source: "Tax Appeal", target: "#fraud" },
+                        { source: "Delhi HC 2023", target: "#cyberlaw" },
+                        { source: "1998 SC 112", target: "Evidence Act 65B" },
+                        { source: "State vs Sharma", target: "2024-06-26" },
+                        { source: "R.K. Dispute", target: "2024-06-26" }
+                    ];
+
+                    // Map groups to theme colors
+                    const color = d3.scaleOrdinal()
+                        .domain([1, 2, 3, 4])
+                        .range(["#3b82f6", "#10b981", "#ef4444", "#a855f7"]); 
+
+                    const simulation = d3.forceSimulation(nodes)
+                        .force("link", d3.forceLink(links).id(d => d.id).distance(120))
+                        .force("charge", d3.forceManyBody().strength(-300))
+                        .force("center", d3.forceCenter(width / 2, height / 2));
+
+                    // Setup arrowhead defs
+                    targetSvg.append("defs").append("marker")
+                        .attr("id", "arrowhead")
+                        .attr("viewBox", "-0 -5 10 10")
+                        .attr("refX", 22)
+                        .attr("refY", 0)
+                        .attr("orient", "auto")
+                        .attr("markerWidth", 6)
+                        .attr("markerHeight", 6)
+                        .attr("xoverflow", "visible")
+                        .append("svg:path")
+                        .attr("d", "M 0,-5 L 10 ,0 L 0,5")
+                        .attr("fill", "#666")
+                        .style("stroke","none");
+
+                    const g = targetSvg.append("g");
+
+                    // Setup zooming
+                    targetSvg.call(d3.zoom().on("zoom", (e) => {
+                        g.attr("transform", e.transform);
+                    }));
+
+                    // Draw links
+                    const link = g.append("g")
+                        .attr("stroke", "#555")
+                        .attr("stroke-opacity", 0.8)
+                        .selectAll("line")
+                        .data(links)
+                        .join("line")
+                        .attr("stroke-width", 1)
+                        .attr("marker-end", "url(#arrowhead)");
+
+                    // Draw node groups
+                    const nodeGroup = g.append("g")
+                        .selectAll("g")
+                        .data(nodes)
+                        .join("g")
+                        .call(d3.drag()
+                            .on("start", dragstarted)
+                            .on("drag", dragged)
+                            .on("end", dragended));
+
+                    // Draw circles
+                    nodeGroup.append("circle")
+                        .attr("r", d => d.radius)
+                        .attr("fill", d => color(d.group))
+                        .attr("stroke", "#fff")
+                        .attr("stroke-width", 1.5);
+
+                    // Draw texts
+                    nodeGroup.append("text")
+                        .attr("x", 14)
+                        .attr("y", "0.31em")
+                        .text(d => d.id)
+                        .style("fill", "#a1a1aa")
+                        .style("font-size", "12px")
+                        .style("font-family", "sans-serif")
+                        .style("pointer-events", "none");
+
+                    // Simulation tick update
+                    simulation.on("tick", () => {
+                        link
+                            .attr("x1", d => d.source.x)
+                            .attr("y1", d => d.source.y)
+                            .attr("x2", d => d.target.x)
+                            .attr("y2", d => d.target.y);
+
+                        nodeGroup.attr("transform", d => `translate(${d.x},${d.y})`);
+                    });
+
+                    // Drag interactions
+                    function dragstarted(event) {
+                        if (!event.active) simulation.alphaTarget(0.3).restart();
+                        event.subject.fx = event.subject.x;
+                        event.subject.fy = event.subject.y;
+                    }
+                    function dragged(event) {
+                        event.subject.fx = event.x;
+                        event.subject.fy = event.y;
+                    }
+                    function dragended(event) {
+                        if (!event.active) simulation.alphaTarget(0);
+                        event.subject.fx = null;
+                        event.subject.fy = null;
+                    }
+                    
+                    // Handle resizing
+                    window.addEventListener('resize', () => {
+                        width = targetSvg.node().getBoundingClientRect().width;
+                        height = targetSvg.node().getBoundingClientRect().height;
+                        simulation.force("center", d3.forceCenter(width / 2, height / 2));
+                        simulation.alpha(0.3).restart();
+                    });
+                });
+            </script>
+        </main>
+    </div>
+</body>
+</html>

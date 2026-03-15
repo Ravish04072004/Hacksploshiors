@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalTech AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Using a lightweight icon font for the symbols -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="#" class="menu-item" style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+                <i class="fa-solid fa-search"></i> Search
+            </a>
+            
+            <a href="#" class="menu-item active" style="margin-bottom: 1rem;">
+                <i class="fa-solid fa-desktop" style="color: var(--text-primary);"></i> Legal AI
+            </a>
+            
+            <button class="new-task-btn" onclick="window.location.href='upload.html'">
+                <i class="fa-solid fa-plus"></i> New Case
+            </button>
+            
+            <a href="workspace.html" class="menu-item"><i class="fa-regular fa-circle-check"></i> Active Cases</a>
+            <a href="upload.html" class="menu-item"><i class="fa-regular fa-file-lines"></i> Documents</a>
+            <a href="graph.html" class="menu-item"><i class="fa-solid fa-link"></i> Precedents</a>
+            <a href="extensions.html" class="menu-item"><i class="fa-solid fa-shapes"></i> Extensions</a>
+            <a href="#" class="menu-item"><i class="fa-regular fa-images"></i> Templates</a>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="center-hero">
+                <h1 class="hero-title">Legal AI works for you.</h1>
+                
+                <!-- Main Search/Input Box -->
+                <div class="search-container">
+                    <button class="action-btn"><i class="fa-solid fa-plus"></i></button>
+                    <input type="text" class="search-input" placeholder="What should we work on next?">
+                    <button class="action-btn"><i class="fa-solid fa-microphone"></i></button>
+                    <button class="action-btn voice-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+                </div>
+
+                <!-- Suggestion Chips -->
+                <div class="suggestions-scroller">
+                    <button class="suggestion-chip active"><i class="fa-solid fa-book-open"></i> From the gallery</button>
+                    <button class="suggestion-chip" onclick="window.location.href='analysis.html'"><i class="fa-solid fa-briefcase"></i> Analyze a judgment</button>
+                    <button class="suggestion-chip" onclick="window.location.href='graph.html'"><i class="fa-solid fa-code"></i> Find connections</button>
+                    <button class="suggestion-chip" onclick="window.location.href='converter.html'"><i class="fa-solid fa-list-ul"></i> Convert IPC to BNS</button>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="gallery-grid" style="margin-top: 2rem;">
+                    <!-- Card 1 -->
+                    <div class="gallery-card" onclick="window.location.href='workspace.html'">
+                        <!-- Use a solid color or gradient as a placeholder for an image -->
+                        <div class="gallery-img" style="background: linear-gradient(to bottom right, #1e1e1e, #ef4444);"></div>
+                        <div class="gallery-title"><i class="fa-regular fa-file"></i> State vs. Sharma Data...</div>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="gallery-card" onclick="window.location.href='analysis.html'">
+                        <div class="gallery-img" style="background: linear-gradient(to bottom right, #1e1e1e, #3b82f6), flex; align-items:center; justify-content:center; color:white; font-size: 1.5rem; text-align:center;">
+                            <span style="display:block; margin-top: 30px; font-family: serif; opacity:0.8;">H.C. Judgment<br><span style="font-size:0.5em;">Delhi 2023</span></span>
+                        </div>
+                        <div class="gallery-title"><i class="fa-solid fa-desktop"></i> IP Info_Disclosure</div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="gallery-card">
+                        <div class="gallery-img" style="background: linear-gradient(to bottom right, #1e1e1e, #a855f7);"></div>
+                        <div class="gallery-title"><i class="fa-regular fa-file"></i> Petition Draft v2</div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="gallery-card" onclick="window.location.href='graph.html'">
+                        <div class="gallery-img" style="background: linear-gradient(to bottom right, #1e1e1e, #10b981);"></div>
+                        <div class="gallery-title"><i class="fa-regular fa-file"></i> Precedent Map</div>
+                    </div>
+                </div>
+
+                <!-- Footer Links under gallery -->
+                <div class="gallery-footer">
+                    <span style="cursor:pointer;"><i class="fa-solid fa-magnifying-glass"></i> View all</span>
+                    <span style="cursor:pointer;"><i class="fa-solid fa-shuffle"></i> Shuffle</span>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

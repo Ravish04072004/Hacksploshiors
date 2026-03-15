@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPC to BNS Converter - LegalTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .converter-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .search-area {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .search-input {
+            width: 80%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .law-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .law-header {
+            background: var(--secondary-color);
+            padding: 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .law-old { background: #fee2e2; color: #991b1b; }
+        .law-new { background: #dcfce7; color: #065f46; }
+
+        .law-body {
+            padding: 1.5rem;
+        }
+
+        .law-section {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .action-bar {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body style="background: var(--bg-color);">
+    <nav class="top-nav">
+        <div class="logo"><a href="workspace.html" style="text-decoration:none; color:inherit;">⬅️ Back to Workspace</a> | IPC to BNS Converter</div>
+    </nav>
+
+    <div class="converter-container">
+        <div class="search-area">
+            <h1>Legal Code Converter</h1>
+            <p style="color: var(--text-secondary); margin: 1rem 0;">Quickly transition between Old Laws and New Codes</p>
+            <input type="text" class="search-input" value="Section 420" placeholder="Enter IPC Section or Description...">
+        </div>
+
+        <div class="comparison-grid">
+            <!-- Old Law -->
+            <div class="law-card">
+                <div class="law-header law-old">IPC (Indian Penal Code)</div>
+                <div class="law-body">
+                    <div class="law-section">Section 420</div>
+                    <p><strong>Description:</strong> Cheating and dishonestly inducing delivery of property.</p>
+                    <br>
+                    <p><strong>Punishment:</strong> Imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.</p>
+                    
+                    <div class="action-bar">
+                        <button class="btn" style="border:1px solid #ccc; flex-grow:1;">View Full Text</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Law -->
+            <div class="law-card">
+                <div class="law-header law-new">BNS (Bharatiya Nyaya Sanhita)</div>
+                <div class="law-body">
+                    <div class="law-section">Section 316</div>
+                    <p><strong>Description:</strong> Cheating and dishonestly inducing delivery of property.</p>
+                    <br>
+                    <p><strong>Punishment:</strong> Imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.</p>
+                    
+                    <div class="action-bar">
+                        <button class="btn btn-primary" style="flex-grow:1;">Copy BNS Reference</button>
+                        <button class="btn" style="border:1px solid #ccc; flex-grow:1;">Find Cases</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Have a full document with old sections?</p>
+            <button class="btn" style="background: var(--secondary-color); color: var(--text-primary); border: 1px solid var(--border-color); padding: 0.75rem 2rem;">📤 Bulk Convert Document</button>
+        </div>
+    </div>
+</body>
+</html>

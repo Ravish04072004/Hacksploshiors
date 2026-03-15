@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant & Meeting Recorder - LegalTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .recorder-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recorder-header {
+            background: #111827;
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rec-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ef4444;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .recording-body {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            min-height: 400px;
+            background: #fafafa;
+        }
+
+        .transcription-box {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow-y: auto;
+        }
+
+        .ai-notes-box {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+        }
+
+        .recorder-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #d97706;
+            background: #fef3c7;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid #fcd34d;
+        }
+    </style>
+</head>
+<body style="background: var(--bg-color);">
+    <nav class="top-nav">
+        <div class="logo"><a href="workspace.html" style="text-decoration:none; color:inherit;">⬅️ Back to Workspace</a> | Voice Assistant</div>
+    </nav>
+
+    <div class="recorder-container">
+        <div class="recorder-header">
+            <div>
+                <h2 style="font-size: 1.2rem;">Client Meeting Recorder</h2>
+                <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 0.2rem;">Client: Mr. Abhinav | Case: State vs. Sharma</p>
+            </div>
+            <div class="rec-indicator">
+                <span style="font-size: 1.2rem;">🔴</span> Recording: 15:32
+            </div>
+        </div>
+
+        <div class="recording-body">
+            <div class="transcription-box">
+                <h3 style="margin-bottom: 1rem; color: var(--text-secondary); border-bottom: 1px solid #ccc; padding-bottom: 0.5rem;">Live Transcription</h3>
+                <p style="margin-bottom: 0.5rem;"><strong>Lawyer:</strong> Could you explain when you first received the notice?</p>
+                <p style="margin-bottom: 0.5rem;"><strong>Client:</strong> I received a legal notice for breach of contract on the 14th of October.</p>
+                <p style="margin-bottom: 0.5rem; color: #9ca3af;"><em>Listening...</em></p>
+            </div>
+
+            <div class="ai-notes-box">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-color); border-bottom: 1px solid #bfdbfe; padding-bottom: 0.5rem;">✨ AI-Generated Notes Preview</h3>
+                <ul style="padding-left: 1.5rem; line-height: 1.8;">
+                    <li><strong>Dispute Type:</strong> Breach of contract</li>
+                    <li><strong>Notice Date:</strong> 14 Oct 2023</li>
+                    <li><strong>Status:</strong> Acknowledged receipt</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="recorder-footer">
+            <div class="disclaimer">
+                ⚠️ Disclaimer: Ensure client has consented to recording.
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn" style="border: 1px solid var(--border-color);">⏸️ Pause</button>
+                <button class="btn" style="background: #ef4444; color: white;">⏹️ Stop & Save to Case</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

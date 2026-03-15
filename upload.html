@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Upload & Auto-Processing - LegalTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .upload-modal {
+            max-width: 700px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--primary-color);
+            background: var(--secondary-color);
+            border-radius: 12px;
+            padding: 4rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .drop-zone:hover {
+            background: #e0e7ff;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .processing-area {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .progress-bar-bg {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 45%; /* Simulated progress */
+            transition: width 0.5s;
+        }
+    </style>
+</head>
+<body style="background: var(--bg-color);">
+    <nav class="top-nav">
+        <div class="logo"><a href="workspace.html" style="text-decoration:none; color:inherit;">⬅️ Back to Workspace</a> | Intelligence Ingestion</div>
+    </nav>
+
+    <div class="upload-modal">
+        <div class="drop-zone">
+            <h2 style="color: var(--primary-color);">📄 Drop documents here or click to browse</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Supported formats: PDF, DOCX, TXT, Images (OCR)</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div>
+                <div class="form-group">
+                    <label>Document Type (Auto-detected)</label>
+                    <select class="form-control">
+                        <option>Judgment / Precedent</option>
+                        <option>Case Document (Petition/Reply)</option>
+                        <option>Evidence/Exhibit</option>
+                        <option>Legal Section Reference</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div>
+                <div class="form-group">
+                    <label>Smart Processing Options</label>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+                        <label style="font-weight:normal;"><input type="checkbox" checked> Auto-extract related judgments</label>
+                        <label style="font-weight:normal;"><input type="checkbox" checked> Generate summary</label>
+                        <label style="font-weight:normal;"><input type="checkbox" checked> Find precedents</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulated Processing State -->
+        <div class="processing-area">
+            <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                <span>Analyzing Content...</span>
+                <span>45%</span>
+            </div>
+            
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill"></div>
+            </div>
+
+            <ul style="color: var(--text-secondary); font-size: 0.9rem; list-style: none; margin-top: 1rem; line-height: 1.8;">
+                <li style="color: var(--const-green);">✓ Uploading document...</li>
+                <li style="color: var(--const-green);">✓ Extracting text...</li>
+                <li>⚙ Identifying legal sections...</li>
+                <li style="color: #cbd5e1;">⧗ Generating summary...</li>
+                <li style="color: #cbd5e1;">⧗ Finding related judgments...</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+            <button class="btn btn-primary" style="width: auto; padding: 0.75rem 2rem;">Add to Case Workspace</button>
+        </div>
+    </div>
+</body>
+</html>
