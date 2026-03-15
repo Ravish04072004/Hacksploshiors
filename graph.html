@@ -13,7 +13,7 @@
         }
 
         .filter-sidebar {
-            background: white;
+            background: var(--sidebar-bg);
             padding: 1.5rem;
             border-right: 1px solid var(--border-color);
             overflow-y: auto;
@@ -57,7 +57,7 @@
             transform: scale(1.2);
         }
 
-        .node-case { width: 40px; height: 40px; background: white; border: 4px solid var(--civ-blue); }
+        .node-case { width: 40px; height: 40px; background: #27272a; border: 4px solid var(--civ-blue); }
         .node-judgment { width: 30px; height: 30px; background: #64748b; border-radius: 4px; transform: rotate(45deg); }
         .node-section { width: 25px; height: 25px; background: var(--crim-red); border-radius: 4px; }
 
@@ -223,7 +223,7 @@
                     nodeGroup.append("circle")
                         .attr("r", d => d.radius)
                         .attr("fill", d => color(d.group))
-                        .attr("stroke", "#fff")
+                        .attr("stroke", "#0a0a0a")
                         .attr("stroke-width", 1.5);
 
                     // Draw texts

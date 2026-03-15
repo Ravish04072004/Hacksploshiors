@@ -9,16 +9,17 @@
         .recorder-container {
             max-width: 800px;
             margin: 3rem auto;
-            background: white;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             overflow: hidden;
             display: flex;
             flex-direction: column;
         }
 
         .recorder-header {
-            background: #111827;
+            background: var(--sidebar-bg);
             color: white;
             padding: 1.5rem 2rem;
             display: flex;
@@ -47,11 +48,11 @@
             grid-template-columns: 1fr 1fr;
             gap: 2rem;
             min-height: 400px;
-            background: #fafafa;
+            background: var(--bg-color);
         }
 
         .transcription-box {
-            background: white;
+            background: var(--surface-color);
             padding: 1.5rem;
             border: 1px solid var(--border-color);
             border-radius: 8px;
@@ -59,9 +60,9 @@
         }
 
         .ai-notes-box {
-            background: #eff6ff;
+            background: #1e1b4b; /* dark indigo tint */
             padding: 1.5rem;
-            border: 1px solid #bfdbfe;
+            border: 1px solid #3730a3;
             border-radius: 8px;
         }
 
@@ -71,16 +72,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: white;
+            background: var(--surface-color);
         }
 
         .disclaimer {
             font-size: 0.8rem;
-            color: #d97706;
-            background: #fef3c7;
+            color: #fcd34d;
+            background: #422006;
             padding: 0.5rem 1rem;
             border-radius: 6px;
-            border: 1px solid #fcd34d;
+            border: 1px solid #78350f;
         }
     </style>
 </head>

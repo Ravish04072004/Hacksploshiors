@@ -9,15 +9,16 @@
         .upload-modal {
             max-width: 700px;
             margin: 3rem auto;
-            background: white;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 2.5rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
         }
 
         .drop-zone {
             border: 2px dashed var(--primary-color);
-            background: var(--secondary-color);
+            background: #0f0f0f;
             border-radius: 12px;
             padding: 4rem 2rem;
             text-align: center;
@@ -27,7 +28,7 @@
         }
 
         .drop-zone:hover {
-            background: #e0e7ff;
+            background: #27272a;
         }
 
         .form-group {
@@ -47,10 +48,12 @@
             border: 1px solid var(--border-color);
             border-radius: 6px;
             font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-primary);
         }
 
         .processing-area {
-            background: #f8fafc;
+            background: var(--bg-color);
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 1.5rem;
